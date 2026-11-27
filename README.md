@@ -80,17 +80,45 @@ By linking NYC Open Data's ambient air quality monitoring with the NYC Environme
 
 ---
 
-## Methodology
+## Data Pipeline Architecture
 
-1. **Geographic Filtering & Hierarchy Separation:**
-   * Filtered Dataset 2 strictly to `GeoTypeDesc == "Borough"` for borough-level visit counts to prevent double-counting neighborhood subdivisions, confirmed with an assertion matching the Citywide row ($\approx 6,005$ visits).
-   * In Dataset 1, mapped the leading digit of UHF `Geo Join ID` to the 5 boroughs (`1`: Bronx, `2`: Brooklyn, `3`: Manhattan, `4`: Queens, `5`: Staten Island).
-2. **Strict Metric Filtering:**
-   * Filtered $\text{PM}_{2.5}$ strictly to `Measure == "Annual mean"` across all analyses, ensuring summer and winter means are never conflated with annual figures.
-3. **Time-Matched Neighborhood (UHF42) Analysis:**
-   * For multi-year periods (`2009–2011`, `2012–2014`, `2015–2017`, `2017–2019`), averaged 3-year $\text{PM}_{2.5}$ annual means per UHF42 neighborhood and merged with corresponding asthma emergency rates using `Geo Join ID`.
-4. **Statistical Testing:**
-   * Evaluated Pearson correlation coefficients ($r$) alongside exact two-tailed $p$-values and sample sizes using `scipy.stats.pearsonr` for both borough ($n = 5$) and neighborhood ($n = 42$, pooled $N = 168$) levels.
+```mermaid
+flowchart LR
+    A["Raw Data<br/>air_quality_health_impacts.csv (19,827 rows)<br/>asthma_ed_visits_pm25.csv (48 rows)"] --> B["Cleaning<br/>Filter Measure == 'Annual mean'<br/>Map UHF Geo Join ID to Borough<br/>Drop 100%-null 'Message' col"]
+    B --> C["Validation<br/>Null & dtype checks (0 nulls in active cols)<br/>Separate Citywide / Borough / UHF42<br/>Assert Borough sum == Citywide (~6,005)"]
+    C --> D["Analysis<br/>Borough trends (2009–2024)<br/>Pearson r & two-tailed p (scipy)<br/>Time-matched UHF42 pooling (N=168)"]
+    D --> E["Visualization<br/>Matplotlib / Seaborn / Plotly<br/>Units (mcg/m3, per 100k),<br/>r/p/n legends, 300 DPI PNGs"]
+    E --> F["Findings<br/>~40% PM2.5 decline (2009–2024)<br/>Bronx 3.8x child rate vs. Staten Island<br/>Attributable vs. causal caveats"]
+```
+
+---
+
+## Research Methodology & Limitations
+
+### 1. Data Validation & Missing-Value Audit
+* **Air Quality Dataset (`data/air_quality_health_impacts.csv`):** Verified **19,827 records × 12 columns**. Programmatic null checks confirm **0 missing values** across all 11 analytical columns (`Unique ID` through `Data Value`); only the auxiliary `Message` column is 100% null (19,827/19,827) and is excluded from analysis.
+* **Asthma ED Visits Dataset (`data/asthma_ed_visits_pm25.csv`):** Verified **48 records × 12 columns** with **0 missing values** (`1` Citywide + `5` Borough + `42` UHF42 neighborhood rows). *(Note: Using `48` rather than `47` reflects the true pandas DataFrame row count; `wc -l` reports 48 lines due to a missing trailing newline, which previously caused confusion when subtracting 1 for a header.)*
+* **Geographic Filtering & Double-Counting Guard:** Filtered Dataset 2 strictly to `GeoTypeDesc == "Borough"` for borough-level totals and asserted that the summed borough counts match the `Citywide` row ($\approx 6,005$ annual visits), preventing accidental double-counting of nested UHF42 rows.
+* **UHF-to-Borough Mapping & Metric Filtering:** Mapped the leading digit of `Geo Join ID` (`1`: Bronx, `2`: Brooklyn, `3`: Manhattan, `4`: Queens, `5`: Staten Island) and filtered $\text{PM}_{2.5}$ strictly to `Measure == "Annual mean"` so seasonal summer/winter means are never mixed with annual averages.
+
+### 2. Statistical Methods
+* **Time-Matched Neighborhood Aggregation:** Averaged 3-year $\text{PM}_{2.5}$ annual means per UHF42 neighborhood (`2009–2011`, `2012–2014`, `2015–2017`, `2017–2019`) and joined on `Geo Join ID` with matching asthma ED rate periods.
+* **Correlation & Hypothesis Testing:** Computed Pearson product-moment correlation coefficients ($r$) and exact two-tailed $p$-values via `scipy.stats.pearsonr` at three granularities:
+  * **Borough level ($n = 5$):** Underpowered ($r = 0.78, p = 0.12$ for children; $r = 0.44, p = 0.46$ for adults).
+  * **Per-period UHF42 ($n = 42$):** Weak, non-significant cross-sectional associations ($p > 0.20$).
+  * **Pooled UHF42 ($N = 168$):** Statistically significant weak-to-moderate positive correlation ($r = 0.28, p < 0.001$ children; $r = 0.20, p = 0.008$ adults), driven largely by concurrent citywide longitudinal declines.
+
+### 3. Observed Health Outcomes vs. Modeled Attributable Estimates
+* The asthma ED figures analyzed here are **modeled $\text{PM}_{2.5}$-attributable estimates** published by the NYC Department of Health and Mental Hygiene—not raw, unmodeled hospital encounter counts.
+* Because attributable burden models incorporate local $\text{PM}_{2.5}$ concentrations alongside baseline asthma rates, part of the statistical association between $\text{PM}_{2.5}$ and "visits due to $\text{PM}_{2.5}$" is structurally built into the estimator (circularity).
+
+### 4. Correlation vs. Causation & Sources of Bias
+* Ecological correlations across boroughs or UHF42 neighborhoods cannot establish individual-level causation.
+* Key unmeasured confounders and potential biases include:
+  * **Socioeconomic Status & Healthcare Access:** Lower access to preventive primary care increases reliance on emergency departments for acute asthma exacerbations.
+  * **Indoor Environmental Triggers:** Older housing stock (mold, pests/allergens, poor ventilation, gas stoves) is omitted from ambient outdoor monitoring.
+  * **Spatial Aggregation Bias:** Borough- and UHF-level averages smooth over hyper-local diesel freight corridors (e.g., South Bronx expressways and distribution hubs).
+* **Future Work:** Re-run the pipeline using **total observed** (unmodeled) asthma ED encounter rates and fit a multivariable spatial regression controlling for median household income, housing age, and truck-route proximity.
 
 ---
 
@@ -183,7 +211,7 @@ An AI coding assistant (Google Antigravity) was subsequently used to help reorga
 
 ## Author
 
-**Ramanpreet**  
+**Ramanpreet Singh**  
 * GitHub: [@Ramanpreet8](https://github.com/Ramanpreet8)  
-* LinkedIn: [LinkedIn](LINK_HERE)  
-* Email: [Email](LINK_HERE)
+* LinkedIn: [linkedin.com/in/ramanpreet-singh-524448386](https://www.linkedin.com/in/ramanpreet-singh-524448386/)  
+* Email: [r.preet01@outlook.it](mailto:r.preet01@outlook.it)
