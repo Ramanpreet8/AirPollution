@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Lab%20%2F%20Notebook-orange.svg)](https://jupyter.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-2.0%2B-150458.svg)](https://pandas.pydata.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ---
 
@@ -13,25 +13,29 @@
 
 Neither environmental monitoring nor clinical hospital records alone can explain New York City's localized respiratory health disparities. Outdoor air quality datasets track particulate matter over time but lack patient demographic outcomes, while health department emergency room datasets record asthma encounters but lack continuous ambient pollution tracking. 
 
-By linking NYC Open Data's ambient air quality monitoring with the NYC Environment & Health Data Portal's clinical asthma emergency department records, this project investigates whether boroughs with higher fine particulate matter ($\text{PM}_{2.5}$) experience greater emergency asthma burdens, which demographic groups suffer the highest impact, and how strong the empirical correlation is across the city.
+By linking NYC Open Data's ambient air quality monitoring with the NYC Environment & Health Data Portal's clinical asthma emergency department records, this project investigates whether areas with higher fine particulate matter ($\text{PM}_{2.5}$) experience greater emergency asthma burdens, which demographic groups suffer the highest impact, and how strong the empirical correlation is across boroughs and neighborhoods.
 
 ---
 
 ## Key Findings
 
-* **Air Pollution Rankings:** Manhattan recorded the highest historical ambient $\text{PM}_{2.5}$ concentration ($12.63\,\mu\text{g/m}^3$ baseline in 2009; $9.33\,\mu\text{g/m}^3$ multi-year mean), closely followed by the Bronx ($11.05\,\mu\text{g/m}^3$ in 2009; $8.20\,\mu\text{g/m}^3$ mean). Staten Island consistently maintained the cleanest air ($9.81\,\mu\text{g/m}^3$ in 2009; $7.28\,\mu\text{g/m}^3$ mean).
-* **Significant Citywide Air Quality Improvement:** Between 2009 and 2024, ambient $\text{PM}_{2.5}$ concentrations decreased by approximately **$40\%$** across all five boroughs (Manhattan dropped from $12.63$ to $7.71\,\mu\text{g/m}^3$; the Bronx dropped from $11.05$ to $6.39\,\mu\text{g/m}^3$), reflecting the success of municipal clean heat regulations and vehicle emission standards.
+* **Air Pollution Rankings:** Manhattan recorded the highest historical ambient $\text{PM}_{2.5}$ concentration ($12.63\,\mu\text{g/m}^3$ in 2009; $9.33\,\mu\text{g/m}^3$ multi-year mean), closely followed by the Bronx ($11.05\,\mu\text{g/m}^3$ in 2009; $8.20\,\mu\text{g/m}^3$ mean). Staten Island consistently maintained the cleanest air ($9.81\,\mu\text{g/m}^3$ in 2009; $7.28\,\mu\text{g/m}^3$ mean).
+* **Significant Citywide Air Quality Improvement:** Between 2009 and 2024, ambient $\text{PM}_{2.5}$ concentrations decreased by approximately **$40\%$** across all five boroughs (Manhattan dropped from $12.63$ to $7.71\,\mu\text{g/m}^3$; the Bronx dropped from $11.05$ to $6.39\,\mu\text{g/m}^3$), consistent with trends documented in the [NYC DOHMH New York Community Air Survey (NYCCAS) Reports](https://www.nyc.gov/site/doh/data/data-publications/air-quality-nyc-community-air-survey.page).
 * **The Bronx Respiratory Crisis:** Despite Manhattan having slightly higher outdoor ambient $\text{PM}_{2.5}$, the Bronx bears by far the largest clinical asthma burden in NYC:
-  * **$4,025$ annual emergency visits** ($1,662$ pediatric + $2,363$ adult visits), representing **$33.6\%$** of all borough-assigned emergency encounters.
+  * **$2,015$ annual emergency visits attributable to $\text{PM}_{2.5}$** ($832$ pediatric + $1,183$ adult visits), representing **$33.6\%$** of all borough emergency encounters.
   * An emergency rate of **$212.5$ visits per 100,000 children** (nearly $4\times$ higher than Staten Island's $55.3$) and **$122.3$ visits per 100,000 adults** (more than double any other borough).
-* **Volume vs. Vulnerability:** Adults account for **$59.6\%$** ($7,140$ of $11,970$ total visits) of all asthma emergency encounters across NYC due to larger adult population share. However, children face dramatically higher per-capita emergency visit rates across every borough (e.g., $212.5$ vs. $122.3$ per 100k in the Bronx; $179.4$ vs. $59.9$ per 100k in Manhattan).
-* **Statistical Correlation:** Baseline $\text{PM}_{2.5}$ levels and pediatric asthma emergency rates exhibit a **strong positive correlation ($r = 0.78$, $R^2 = 0.61$)** across boroughs, while adult emergency rates show a **moderate positive correlation ($r = 0.45$, $R^2 = 0.20$)**.
+* **Volume vs. Vulnerability:** Adults account for **$59.6\%$** ($3,581$ of $\approx 6,005$ total visits) of all asthma emergency encounters across NYC due to larger adult population share. However, children face dramatically higher per-capita emergency visit rates across every borough (e.g., $212.5$ vs. $122.3$ per 100k in the Bronx; $179.4$ vs. $59.9$ per 100k in Manhattan).
+* **Statistical Correlation:**
+  * **Borough Level ($n = 5$):** Shows a positive association between baseline $\text{PM}_{2.5}$ and asthma emergency rates ($r = 0.78$ for children, $r = 0.44$ for adults), but **neither is statistically significant** ($p = 0.12$ and $p = 0.46$) because $n = 5$ is heavily underpowered.
+  * **Neighborhood Level (UHF42, $n = 42$ per period):** Time-matched correlations within individual 3-year periods are weak ($r = 0.06$ to $0.18$ for children; $r = -0.01$ to $0.11$ for adults) and **not statistically significant** ($p > 0.20$ across all windows).
+  * **Pooled Neighborhood Analysis ($N = 168$):** When pooling across 2009–2019, a statistically significant weak-to-moderate positive correlation emerges ($r = 0.28, p < 0.001$ for children; $r = 0.20, p = 0.008$ for adults), largely reflecting citywide concurrent declines in both pollution and asthma rates.
+* **Longitudinal Health Declines (2005–2019):** Attributable asthma emergency rates dropped by approximately $50\%$ across all boroughs. In the Bronx, child rates fell from $212.5$ to $108.0$ ($-49.2\%$), and adult rates fell from $122.3$ to $52.0$ ($-57.5\%$).
 
 ---
 
 ## Visuals
 
-### 1. Longitudinal $\text{PM}_{2.5}$ Pollution Trends Across Boroughs (2009–2024)
+### 1. Longitudinal $\text{PM}_{2.5}$ Trends Across Boroughs (2009–2024)
 ![PM2.5 Trends by Borough](images/pm25_trends_by_borough.png)
 *Figure 1: Fine particulate matter ($\text{PM}_{2.5}$) annual mean concentrations by borough from 2009 to 2024, illustrating consistent citywide declines of ~40%.*
 
@@ -39,60 +43,61 @@ By linking NYC Open Data's ambient air quality monitoring with the NYC Environme
 
 ### 2. Share of Asthma Emergency Department Visits by Borough
 ![Asthma ED Visits Share by Borough](images/asthma_ed_visits_pie.png)
-*Figure 2: Distribution of estimated annual asthma ED visits attributable to $\text{PM}_{2.5}$ (2005–2007). The Bronx ($33.6\%$) and Brooklyn ($27.9\%$) together account for over $61\%$ of all emergency visits.*
+*Figure 2: Distribution of estimated annual asthma ED visits attributable to $\text{PM}_{2.5}$ (2005–2007). The Bronx ($33.6\%$, $2,015$ visits) and Brooklyn ($27.9\%$, $1,674$ visits) account for over $61\%$ of all emergency visits.*
 
 ---
 
 ### 3. Pediatric vs. Adult Emergency Visits by Borough
 ![Asthma ED Visits by Borough and Age Group](images/asthma_ed_visits_by_borough_age.png)
-*Figure 3: Comparison of estimated annual asthma emergency visits between children (<18) and adults (18+). Adults account for the majority of absolute volume across every borough.*
+*Figure 3: Comparison of estimated annual asthma emergency visits between children (<18) and adults (18+). Adults account for ~59.6% ($3,581$ visits) of total volume due to population size.*
 
 ---
 
-### 4. Borough-Level Correlation: Ambient $\text{PM}_{2.5}$ vs. Asthma Emergency Rates
+### 4. Borough-Level Association: $\text{PM}_{2.5}$ vs. Asthma Emergency Rates
 ![PM2.5 vs Asthma ED Rate Correlation](images/pm25_asthma_correlation.png)
-*Figure 4: Linear regression scatter plots demonstrating a strong positive correlation between baseline $\text{PM}_{2.5}$ and pediatric asthma ED rates ($r = 0.78$), and a moderate positive correlation for adults ($r = 0.45$).*
+*Figure 4: Scatter plots with regression lines for the 5 boroughs. While positive slopes exist ($r = 0.78$ children, $r = 0.44$ adults), neither is statistically significant ($p = 0.12$ and $p = 0.46$) with $n = 5$.*
+
+---
+
+### 5. Neighborhood-Level (UHF42) Time-Matched Correlation
+![UHF42 Correlation](images/pm25_asthma_uhf42_correlation.png)
+*Figure 5: Time-matched scatter plot across 42 neighborhoods pooling 2009–2019 ($N = 168$). Shows weak-to-moderate positive correlation ($r = 0.28, p < 0.001$ for children; $r = 0.20, p = 0.008$ for adults) and pronounced borough clustering.*
+
+---
+
+### 6. Decadal Decline in Asthma Rates by Borough (2005–2019)
+![Asthma Rate Trends](images/asthma_rate_trends_by_borough.png)
+*Figure 6: Longitudinal trends showing asthma-due-to-$\text{PM}_{2.5}$ rates cutting roughly in half across all five boroughs from 2005–2007 to 2017–2019.*
 
 ---
 
 ## Data Sources
 
 1. **[NYC Open Data: Air Quality and Health Impacts](https://data.cityofnewyork.us/Environment/Air-Quality-and-Health-Impacts/c3uy-2p5r/about_data)**
-   * *Description:* Government monitoring data from the New York Community Air Survey (NYCAS) tracking ambient air pollutants ($\text{PM}_{2.5}$, $\text{NO}_2$, Ozone) and associated population health metrics across neighborhoods and boroughs.
-   * *Time Period Covered:* 2005–2024 ($19,827$ records).
+   * *Description:* Government monitoring data from NYCAS tracking ambient pollutants ($\text{PM}_{2.5}$, $\text{NO}_2$, Ozone) and attributable health metrics across neighborhoods and boroughs (2005–2024, $19,827$ records).
 2. **[NYC Environment & Health Data Portal: Asthma ED Visits due to PM2.5](https://a816-dohbesp.nyc.gov/IndicatorPublic/data-explorer/health-impacts-of-air-pollution/?id=2117#display=summary)**
-   * *Description:* Epidemiological estimates from the NYC Department of Health quantifying annual asthma emergency department visits attributable to $\text{PM}_{2.5}$ exposure across age brackets (children $<18$ and adults $18+$).
-   * *Time Period Covered:* Multi-year baseline period 2005–2007 ($48$ records across Citywide, Borough, and UHF 42 levels).
+   * *Description:* Epidemiological estimates from the NYC Health Department quantifying annual asthma emergency visits attributable to $\text{PM}_{2.5}$ across age brackets for baseline period 2005–2007 ($48$ records across Citywide, Borough, and UHF 42 levels).
 
 ---
 
 ## Methodology
 
-1. **Geographic Filtering & UHF $\rightarrow$ Borough Mapping:**
-   * In the Air Quality dataset, geographic records exist across Community Districts, United Hospital Fund codes (UHF34, UHF42), Boroughs, and Citywide.
-   * Records were filtered to single-borough-mappable types (`Geo Type Name` $\in$ `['UHF34', 'UHF42', 'Borough']`).
-   * For UHF neighborhood codes (`Geo Join ID`), the leading digit directly identifies the borough:
-     * `1` $\rightarrow$ **Bronx**
-     * `2` $\rightarrow$ **Brooklyn**
-     * `3` $\rightarrow$ **Manhattan**
-     * `4` $\rightarrow$ **Queens**
-     * `5` $\rightarrow$ **Staten Island**
-2. **Data Cleaning & Type Standardization:**
-   * String commas removed from numerical visit fields (e.g., `'2,423.9'` $\rightarrow$ `2423`), and cast to integers.
-   * Timestamps converted to Python `datetime` objects; multi-year intervals parsed to compute durations in days and decimal years.
-3. **Cross-Dataset Integration:**
-   * Both datasets were integrated at the borough level.
-   * Because Dataset 2 captures health baselines from 2005–2007 and Dataset 1 annual $\text{PM}_{2.5}$ monitoring begins in 2009, the 2009 baseline (and multi-year averages) was used as the closest environmental comparison point.
-4. **Statistical Analysis:**
-   * Evaluated both absolute hospital counts and population-standardized rates per 100,000 residents.
-   * Calculated Pearson correlation coefficients ($r$) and ordinary least squares linear regressions with scatter plots and trendlines for pediatric and adult cohorts.
+1. **Geographic Filtering & Hierarchy Separation:**
+   * Filtered Dataset 2 strictly to `GeoTypeDesc == "Borough"` for borough-level visit counts to prevent double-counting neighborhood subdivisions, confirmed with an assertion matching the Citywide row ($\approx 6,005$ visits).
+   * In Dataset 1, mapped the leading digit of UHF `Geo Join ID` to the 5 boroughs (`1`: Bronx, `2`: Brooklyn, `3`: Manhattan, `4`: Queens, `5`: Staten Island).
+2. **Strict Metric Filtering:**
+   * Filtered $\text{PM}_{2.5}$ strictly to `Measure == "Annual mean"` across all analyses, ensuring summer and winter means are never conflated with annual figures.
+3. **Time-Matched Neighborhood (UHF42) Analysis:**
+   * For multi-year periods (`2009–2011`, `2012–2014`, `2015–2017`, `2017–2019`), averaged 3-year $\text{PM}_{2.5}$ annual means per UHF42 neighborhood and merged with corresponding asthma emergency rates using `Geo Join ID`.
+4. **Statistical Testing:**
+   * Evaluated Pearson correlation coefficients ($r$) alongside exact two-tailed $p$-values and sample sizes using `scipy.stats.pearsonr` for both borough ($n = 5$) and neighborhood ($n = 42$, pooled $N = 168$) levels.
 
 ---
 
 ## Tools & Libraries
 
 * **Language:** Python 3.10+
-* **Data Manipulation:** `pandas`, `numpy`
+* **Data Manipulation & Statistics:** `pandas`, `numpy`, `scipy`
 * **Data Visualization:** `matplotlib`, `seaborn`, `plotly`
 * **Notebook Environment:** `jupyterlab`, `nbformat`, `nbclient`
 * **Static Image Engine:** `kaleido`
@@ -108,16 +113,19 @@ AirPollution/
 │   └── asthma_ed_visits_pm25.csv               # NYC EH Data Portal Asthma ED visits dataset (48 rows)
 ├── notebooks/
 │   ├── 01_air_quality_eda.ipynb                # EDA on PM2.5 and pollutant trends (2009-2024)
-│   ├── 02_asthma_ed_visits_eda.ipynb           # EDA on PM2.5-attributable asthma ED visits by age
-│   └── 03_combined_analysis.ipynb              # Unified synthesis, correlation analysis, and conclusions
+│   ├── 02_asthma_ed_visits_eda.ipynb           # Corrected EDA on asthma ED visits by borough and age
+│   └── 03_combined_analysis.ipynb              # Unified synthesis, p-values, UHF42 analysis, and trends
 ├── images/
 │   ├── pm25_trends_by_borough.png              # Line chart: PM2.5 multi-year borough trends
 │   ├── asthma_ed_visits_pie.png                # Donut chart: Borough share of asthma ED visits
 │   ├── asthma_ed_visits_by_borough_age.png     # Grouped bar chart: Pediatric vs. adult visit volume
-│   └── pm25_asthma_correlation.png             # Regression scatter plot: PM2.5 vs. asthma ED rates
-├── requirements.txt                            # Pinned dependency requirements
+│   ├── pm25_asthma_correlation.png             # 5-Borough regression scatter plot with p-values
+│   ├── pm25_asthma_uhf42_correlation.png       # UHF42 neighborhood time-matched scatter plot
+│   └── asthma_rate_trends_by_borough.png       # Decadal asthma rate decline by borough (2005-2019)
+├── requirements.txt                            # Minimum version dependency requirements
+├── LICENSE                                     # MIT License
 ├── .gitignore                                  # Git ignore rules for checkpoints, envs, and OS caches
-└── README.md                                   # Comprehensive project report and documentation
+└── README.md                                   # Comprehensive portfolio report and documentation
 ```
 
 ---
@@ -153,15 +161,15 @@ All notebooks are pre-executed with outputs and visualizations saved for immedia
 
 ## Limitations & Next Steps
 
-* **Correlation $\neq$ Causation:** While ambient $\text{PM}_{2.5}$ strongly correlates with pediatric asthma emergency rates ($r = 0.78$), outdoor air pollution is an observational associate rather than the sole driver. Key uncontrolled confounders include:
-  * **Socioeconomic Status & Healthcare Access:** Disparities in health insurance coverage and access to routine primary care force lower-income families to rely on emergency departments for acute asthma management.
-  * **Indoor Environmental Quality:** Older residential housing stock with indoor triggers (mold, cockroach and rodent allergens, poor ventilation, and gas stoves) plays a major role in triggering acute attacks.
-  * **Localized Diesel Corridors:** Neighborhoods in the South Bronx border major freight hubs (Cross Bronx Expressway, Major Deegan Expressway, Hunts Point Market), where hyper-local diesel particulate spikes far exceed borough-wide outdoor averages.
-* **Temporal Misalignment:** The health dataset measures asthma encounters during 2005–2007, whereas regular annual $\text{PM}_{2.5}$ monitoring begins in 2009. While 2009 provides the nearest empirical baseline, future studies would benefit from contemporary 2018–2024 clinical outcome data.
-* **Ecological Fallacy & Spatial Aggregation:** Borough-level aggregation aggregates diverse micro-environments, blending high-pollution industrial corridors with greener, affluent neighborhoods (e.g., South Bronx vs. Riverdale).
+* **Circularity of Attributable Risk:** "Asthma ED visits due to $\text{PM}_{2.5}$" are modeled estimates of visits attributable to $\text{PM}_{2.5}$, calculated using local $\text{PM}_{2.5}$ levels together with baseline asthma rates. As a result, part of any correlation with $\text{PM}_{2.5}$ is built into how the data was produced.
+* **Correlation $\neq$ Causation:** Outdoor air pollution explains only part of asthma emergency burdens. Key unmeasured drivers include:
+  * **Socioeconomic Status & Healthcare Access:** Lack of routine preventive primary care forces lower-income families to rely on emergency departments for acute attacks.
+  * **Indoor Environmental Quality:** Older housing stock with indoor triggers (mold, cockroach and rodent allergens, poor ventilation, and gas stoves).
+  * **Localized Freight Corridors:** Neighborhoods in the South Bronx border major truck routes (Cross Bronx Expressway, Hunts Point Market), where hyper-local diesel particulate spikes far exceed borough-wide outdoor averages.
+* **Statistical Power Limits:** With only $n = 5$ boroughs, city-level comparisons are underpowered and non-significant. At the neighborhood level ($n = 42$), cross-sectional correlations are weak and non-significant within individual 3-year periods.
 * **Future Work:**
-  * Integrate updated longitudinal hospital records to test whether the $40\%$ reduction in $\text{PM}_{2.5}$ between 2009 and 2024 yielded measurable reductions in emergency room visits.
-  * Conduct multivariable spatial regression at the census tract level incorporating truck traffic density, tree canopy cover, and household income.
+  * Repeat this analysis using **total observed** asthma emergency department visit rates (also published by the NYC Health Department), which are direct hospital encounter counts independent of $\text{PM}_{2.5}$ modeling.
+  * Conduct multivariable spatial regression incorporating truck traffic density, housing age, tree canopy, and median household income.
 
 ---
 
@@ -169,7 +177,7 @@ All notebooks are pre-executed with outputs and visualizations saved for immedia
 
 Generative AI (Google/ChatGPT) was utilized during initial data preprocessing to assist with writing Python code. Specifically, the AI provided a script to map NYC United Hospital Fund (UHF) geographic codes (`Geo Join ID`) to their respective NYC boroughs based on their leading digit. All AI-generated code was reviewed, debugged, and verified by the author before integration.
 
-An AI coding assistant (Google Antigravity) was subsequently used to help reorganize the repository structure into modular directories, clean up notebook documentation and visual styling, and draft documentation. All analytical logic, calculations, and final findings were thoroughly reviewed and verified by the author.
+An AI coding assistant (Google Antigravity) was subsequently used to help reorganize the repository structure into modular directories, clean up notebook documentation and visual styling, and draft documentation. All analytical logic, calculations, and final findings were thoroughly reviewed and verified by the author. AI assistance was also used to identify and fix a double-counting error and to extend the statistical analysis; all results were re-verified by the author.
 
 ---
 
